@@ -1,5 +1,4 @@
 {
-  specObj,
   pkgs,
   lib,
   ...
@@ -16,8 +15,8 @@ let
         models.local = {
           limit = {
             # Inform OpenCode of the context size, since it seemingly does not read it from the models endpoint.
-            context = 98304;
-            output = 98304;
+            context = 262144;
+            output = 262144;
           };
         };
       };
