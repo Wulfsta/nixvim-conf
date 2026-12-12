@@ -6,24 +6,6 @@
 let
   opencodeExe = lib.getExe pkgs.opencode;
 
-  opencodeConfig = pkgs.writeText "opencode-config.json" (
-    builtins.toJSON {
-      "$schema" = "https://opencode.ai/config.json";
-      provider.llamacpp = {
-        npm = "@ai-sdk/openai-compatible";
-        options.baseURL = "http://127.0.0.1:8000/v1";
-        models.local = {
-          limit = {
-            # Inform OpenCode of the context size, since it seemingly does not read it from the models endpoint.
-            context = 262144;
-            output = 262144;
-          };
-        };
-      };
-      model = "llamacpp/local";
-    }
-  );
-
   opencodeCmd =
     if pkgs.stdenv.hostPlatform.isDarwin then
       ''
@@ -69,9 +51,9 @@ let
     else
       ''
         local cwd = vim.fn.shellescape(vim.fn.getcwd())
+        local conf = (vim.env.XDG_CONFIG_HOME or (vim.env.HOME .. "/.config")) .. "/opencode"
         local cmd = {
           "systemd-run", "--user", "--pipe", "--collect", "--quiet",
-          "--setenv=OPENCODE_CONFIG=${opencodeConfig}",
           "--setenv=HOME=/tmp/home",
           "-p", "ProtectSystem=strict",
           "-p", "ProtectHome=tmpfs",
@@ -82,6 +64,7 @@ let
           "-p", "ProtectKernelTunables=yes",
           "-p", "ProtectKernelModules=yes",
           "-p", "ProtectControlGroups=yes",
+          "-p", "BindReadOnlyPaths=-" .. conf .. ":/tmp/home/.config/opencode",
           "-p", "BindPaths=" .. cwd,
           "--",
           "${opencodeExe}", "acp",
