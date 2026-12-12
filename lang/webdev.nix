@@ -27,5 +27,13 @@
       cssls.enable = true;
       biome.enable = true;
     };
+    conform-nvim.settings = {
+      formatters_by_ft = {
+        typescript = [ "biome" ];
+        typescriptreact = [ "biome" ];
+        javascript = [ "biome" ];
+        javascriptreact = [ "biome" ];
+      };
+    };
   };
 }
