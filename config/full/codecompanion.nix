@@ -131,6 +131,13 @@ in
             };
           };
         };
+        display = {
+          chat = {
+            window = {
+              layout = "tab";
+            };
+          };
+        };
         strategies = {
           agent = {
             adapter = "opencode";
