@@ -136,6 +136,9 @@ in
             window = {
               layout = "tab";
             };
+            input = {
+              layout = "split";
+            };
           };
         };
         strategies = {
