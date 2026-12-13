@@ -50,10 +50,6 @@ in
           gi = "implementation";
           gt = "type_definition";
         };
-        diagnostic = {
-          gj = "goto_next";
-          gk = "goto_prev";
-        };
       };
     };
     lspsaga = {
@@ -138,8 +134,10 @@ in
            end, { desc = "Hover Doc" })
 
        -- Diagnostics
-       buf_set_keymap("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous Diagnostic" })
-       buf_set_keymap("n", "]d", vim.diagnostic.goto_next, { desc = "Next Diagnostic" })
+       buf_set_keymap("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "Previous Diagnostic" })
+       buf_set_keymap("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "Next Diagnostic" })
+       buf_set_keymap("n", "gk", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "Previous Diagnostic" })
+       buf_set_keymap("n", "gj", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "Next Diagnostic" })
        buf_set_keymap("n", "[e", "<cmd>Lspsaga diagnostic_jump_prev<cr>", { desc = "Jump Prev Diagnostic" })
        buf_set_keymap("n", "]e", "<cmd>Lspsaga diagnostic_jump_next<cr>", { desc = "Jump Next Diagnostic" })
 
