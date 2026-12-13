@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   plugins = {
     treesitter = {
@@ -9,7 +10,7 @@
         ];
       };
       settings = {
-        auto_install = true;
+        grammarPackages = pkgs.vimPlugins.nvim-treesitter.allGrammars;
         incremental_selection.enable = true;
         indent.enable = true;
       };
@@ -36,7 +37,7 @@
       symbol = "│",
     })
 
-    -- Stop treesitter highlighter in buffer on chat open.
+    -- Stop treesitter highlighter in codecompanion buffer on chat open.
     vim.api.nvim_create_autocmd('User', {
       pattern = 'CodeCompanionChatOpened',
       group = vim.api.nvim_create_augroup('TSChatNoHighlight', { clear = true }),
