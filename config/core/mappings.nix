@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (mkKey) mkKeymap mkKeymap' mkKeymapWithOpts;
+  inherit (mkKey) mkKeymap mkKeymapWithOpts;
   insert = [
     (mkKeymap "i" "jk" "<esc>" "Normal Mode")
     (mkKeymap "i" "<c-s>" "<esc>:w<cr>" "Save file")
@@ -176,7 +176,7 @@ in
     ])
   ];
 
-  # For some reason `mkKeymap` assingment freezes neovim
+  # For some reason `mkKeymap` assignment freezes neovim
   extraConfigLua = # lua
     ''
       -- Use black hole register for 'x', 'X', 'c', 'C'

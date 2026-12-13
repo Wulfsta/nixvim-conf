@@ -1,9 +1,13 @@
 {
   pkgs,
   lib,
+  mkKey,
+  specObj,
   ...
 }:
 let
+  inherit (mkKey) mkKeymap;
+
   opencodeExe = lib.getExe pkgs.opencode;
 
   opencodeCmd =
@@ -167,5 +171,14 @@ in
   };
 
   wKeyList = [
+    (specObj [
+      "<leader>C"
+      ""
+      "CodeCompanion"
+    ])
+  ];
+  keymaps = [
+    (mkKeymap "n" "<leader>Cc" "<cmd>:CodeCompanionChat<cr>" "chat")
+    (mkKeymap "n" "<leader>Ca" "<cmd>:CodeCompanionActions<cr>" "actions")
   ];
 }
