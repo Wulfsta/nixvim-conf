@@ -136,9 +136,6 @@ in
             window = {
               layout = "tab";
             };
-            input = {
-              layout = "split";
-            };
           };
         };
         strategies = {
@@ -150,6 +147,16 @@ in
           };
           inline = {
             adapter = if pkgs.stdenv.hostPlatform.isDarwin then "opencode" else "llama";
+          };
+        };
+        interactions = {
+          background = {
+            adapter = "opencode";
+            chat = {
+              opts = {
+                enabled = true;
+              };
+            };
           };
         };
       };
