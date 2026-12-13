@@ -8,11 +8,6 @@
     nixvim.url = "github:nix-community/nixvim";
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
-    nvim-window-picker = {
-      url = "github:s1n7ax/nvim-window-picker";
-      flake = false;
-    };
-
     md-pdf = {
       url = "github:arminveres/md-pdf.nvim";
       flake = false;

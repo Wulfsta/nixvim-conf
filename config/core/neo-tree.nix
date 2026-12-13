@@ -1,9 +1,7 @@
 {
   mkKey,
-  mkPkgs,
   icons,
   specObj,
-  inputs,
   pkgs,
   lib,
   ...
@@ -20,7 +18,7 @@ in
   ];
 
   extraPlugins = [
-    (mkPkgs "nvim-window-picker" inputs.nvim-window-picker)
+    pkgs.vimPlugins.nvim-window-picker
   ];
 
   extraConfigLua = ''

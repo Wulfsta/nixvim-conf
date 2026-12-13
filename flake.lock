@@ -108,29 +108,12 @@
         "type": "github"
       }
     },
-    "nvim-window-picker": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1740578280,
-        "narHash": "sha256-ZavIPpQXLSRpJXJVJZp3N6QWHoTKRvVrFAw7jekNmX4=",
-        "owner": "s1n7ax",
-        "repo": "nvim-window-picker",
-        "rev": "6382540b2ae5de6c793d4aa2e3fe6dbb518505ec",
-        "type": "github"
-      },
-      "original": {
-        "owner": "s1n7ax",
-        "repo": "nvim-window-picker",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
         "md-pdf": "md-pdf",
         "nixpkgs": "nixpkgs",
-        "nixvim": "nixvim",
-        "nvim-window-picker": "nvim-window-picker"
+        "nixvim": "nixvim"
       }
     },
     "systems": {
