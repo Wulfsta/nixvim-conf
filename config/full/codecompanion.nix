@@ -134,7 +134,7 @@ in
         display = {
           chat = {
             window = {
-              layout = "tab";
+              buflisted = true;
             };
           };
         };
