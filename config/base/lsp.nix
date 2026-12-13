@@ -10,12 +10,6 @@ let
 in
 {
   plugins = {
-    otter = {
-      enable = false;
-      settings.buffers = {
-        set_filetype = true;
-      };
-    };
     conform-nvim = {
       enable = true;
       settings = {
@@ -119,7 +113,6 @@ in
        buf_set_keymap("n", "<leader>li", "<cmd>LspInfo<cr>", { desc = "Lsp Info" })
        buf_set_keymap("n", "<leader>lo", "<cmd>Lspsaga outline<cr>", { desc = "Outline" })
        buf_set_keymap("n", "<leader>lo", "<cmd>Lspsaga outline<cr>", { desc = "Outline" })
-       buf_set_keymap("n", "<leader>lO", "<cmd>lua require('otter').activate()<cr>", { desc = "Otter" })
        buf_set_keymap("n", "<leader>lw", "<cmd>Lspsaga show_workspace_diagnostics<cr>", { desc = "Workspace Diagnostics" })
 
        -- LSP key mappings

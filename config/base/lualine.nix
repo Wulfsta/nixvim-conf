@@ -104,7 +104,7 @@ in
           end
           for _, client in ipairs(clients) do
             if client.name ~= "null-ls" and client.name ~= "typos_lsp" then
-              local name = client.name:gsub("%[%d+%]", "") -- makes otter-ls[number] -> otter-ls
+              local name = client.name
               table.insert(lsp_names, name)
             end
           end
