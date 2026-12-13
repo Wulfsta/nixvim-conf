@@ -43,9 +43,9 @@
         lib.nixvim.mkRaw # lua
           ''
             function()
-              -- Set keymap: <leader>p to save and convert to PDF using pandoc
-              vim.api.nvim_buf_del_keymap(0, 'n', 'pb')
-              vim.api.nvim_buf_del_keymap(0, 'n', 'pp')
+              -- Remove keymaps: <leader>p to save and convert to PDF using pandoc
+              pcall(vim.api.nvim_buf_del_keymap, 0, 'n', '<leader>pb')
+              pcall(vim.api.nvim_buf_del_keymap, 0, 'n', '<leader>pp')
             end
           '';
     }
