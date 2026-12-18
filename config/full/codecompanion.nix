@@ -1,12 +1,27 @@
 {
   pkgs,
   lib,
+  opts,
   mkKey,
   specObj,
   ...
 }:
 let
   inherit (mkKey) mkKeymap;
+
+  # CodeCompanion only falls back to a "single" border, so borrow winborder while the float opens
+  showToolCall = # lua
+    ''
+      function(chat)
+        local winborder = vim.o.winborder
+        vim.o.winborder = "${opts.border}"
+        local ok, err = pcall(require("codecompanion.interactions.chat.ui.tool_calls").show, chat)
+        vim.o.winborder = winborder
+        if not ok then
+          error(err)
+        end
+      end
+    '';
 
   opencodeExe = lib.getExe pkgs.opencode;
 
@@ -81,33 +96,6 @@ in
       enable = true;
       settings = {
         adapters = {
-          http = {
-            llama = {
-              __raw = ''
-                function()
-                  return require("codecompanion.adapters").extend("openai_compatible", {
-                    env = {
-                      url = "http://127.0.0.1:8000",
-                      api_key = "TERM",
-                      chat_url = "/v1/chat/completions",
-                    },
-                    handlers = {
-                      parse_message_meta = function(self, data)
-                        local extra = data.extra
-                        if extra and extra.reasoning_content then
-                          data.output.reasoning = { content = extra.reasoning_content }
-                          if data.output.content == "" then
-                            data.output.content = nil
-                          end
-                        end
-                        return data
-                      end,
-                    },
-                  })
-                end
-              '';
-            };
-          };
           acp = {
             opencode = {
               __raw = ''
@@ -143,23 +131,14 @@ in
             };
           };
         };
-        strategies = {
-          agent = {
-            adapter = "opencode";
-          };
+        interactions = {
           chat = {
             adapter = "opencode";
-          };
-          inline = {
-            adapter = if pkgs.stdenv.hostPlatform.isDarwin then "opencode" else "llama";
-          };
-        };
-        interactions = {
-          background = {
-            adapter = "opencode";
-            chat = {
-              opts = {
-                enabled = true;
+            keymaps = {
+              tool_call_details = {
+                modes.n = "K";
+                callback.__raw = showToolCall;
+                description = "Show the tool call under the cursor";
               };
             };
           };
@@ -170,6 +149,26 @@ in
 
   globals = {
   };
+
+  autoCmd = [
+    {
+      event = [ "CursorHold" ];
+      desc = "codecompanion show tool call details on CursorHold";
+      callback =
+        lib.nixvim.mkRaw # lua
+          ''
+            function(args)
+              if vim.bo[args.buf].filetype ~= "codecompanion" then
+                return
+              end
+              local chat = require("codecompanion").buf_get_chat(args.buf)
+              if chat then
+                (${showToolCall})(chat)
+              end
+            end
+          '';
+    }
+  ];
 
   wKeyList = [
     (specObj [
