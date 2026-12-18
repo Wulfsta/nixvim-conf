@@ -115,6 +115,7 @@ in
                   ${opencodeCmd}
                   return require("codecompanion.adapters").extend("opencode", {
                     commands = { default = cmd },
+                    opts = { verbose_output = true },
                   })
                 end
               '';
