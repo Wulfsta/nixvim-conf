@@ -62,7 +62,7 @@ let
           ]],
           "/usr/bin/env", "-i", "HOME=" .. scratch, "TMPDIR=" .. scratch,
         }
-        for _, k in ipairs({ "PATH", "NIX_SSL_CERT_FILE", "LANG", "ANTHROPIC_API_KEY" }) do
+        for _, k in ipairs({ "PATH", "NIX_SSL_CERT_FILE", "LANG", "ANTHROPIC_API_KEY", "OPENAI_API_KEY" }) do
           if vim.env[k] then table.insert(cmd, k .. "=" .. vim.env[k]) end
         end
         vim.list_extend(cmd, { "${opencodeExe}", "acp" })
